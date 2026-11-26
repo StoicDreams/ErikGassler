@@ -113,7 +113,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/theme-selector.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/youtube.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="1c39c01efb">
+	<meta name="webui-prerender" content="1757aa1dd5">
 </head>
 
 <body>
@@ -126,10 +126,10 @@
 <h2>What makes it different</h2>
 
 
-<p>Each model is a tree of nodes, and each node is a shape: a box, ellipsoid, cylinder, cone, pyramid, bowl, pipe, or hollow box. The GPU draws every node by solving the exact ray intersection with its shape for each pixel. There are no polygon meshes and no ray marching.</p>
+<p>Each model is a tree of nodes, and each node is a shape: a box, ellipsoid, cylinder, cone, pyramid, bowl, pipe, or hollow box. The GPU draws every node by solving the exact ray intersection with its shape for each pixel. There are no polygon meshes, and most surfaces are solved exactly rather than marched.</p>
 
 
-<p>After the scene is drawn, the engine snaps it to a screen-space voxel grid and redraws it as instanced cubes. The result is a tilt-shift, 3D pixel-art style built for Faryn, rather than a general-purpose look.</p>
+<p>Each node carries its own voxel grid, which moves and turns with the node, and the engine draws those voxels as cubes. The result is a tilt-shift, 3D pixel-art style built for Faryn, rather than a general-purpose look.</p>
 
 
 <p>Fabric Creator is the desktop editor built on the engine, for building models, node hierarchies, scenes, tile maps, worlds, text, and characters, with on-screen handles and picking of whatever is under the cursor.</p>
@@ -139,14 +139,14 @@
 
 <p>Fabric uses deferred rendering, as a chain of GPU passes:</p>
 <ol>
-<li><strong>G-buffer:</strong> draws a simple proxy cube for each node, then solves the exact intersection with the node's real shape for each pixel, writing color, normal, position, depth, and the model and node ids.</li>
-<li><strong>Global illumination:</strong> traces rays against the same analytic shapes, using low-discrepancy sampling, for indirect lighting and ambient occlusion.</li>
-<li><strong>Screen-space voxelization:</strong> the G-buffer is drawn at the resolution of a screen-space grid, so each pixel is one cell. A compute pass turns each covered cell into a voxel at the surface point under it, sized by its distance from the camera so it covers one cell on screen.</li>
-<li><strong>Instanced rendering:</strong> redraws the grid as instanced cubes.</li>
-<li><strong>Lighting, background, and post-processing:</strong> lights the voxels, fills the background, runs any post-processing passes the game adds, and composites the final frame.</li>
+<li><strong>Primary visibility:</strong> a compute pass casts one exact ray per pixel against each node's real shape, recording the hit's position, normal, material, and node.</li>
+<li><strong>Global illumination:</strong> irradiance probe grids around the camera, traced in fixed directions and updated over several frames, so indirect light settles without noise.</li>
+<li><strong>Shadows and reflections:</strong> ray-traced sun shadows with soft edges, and mirror-like reflections on smooth surfaces.</li>
+<li><strong>Voxel look:</strong> each node's voxel grid is drawn as instanced cubes at the window's resolution, with depth testing.</li>
+<li><strong>Resolve and post-processing:</strong> combines the lighting, applies bloom, tilt-shift, exposure, and tonemapping, and composites the final frame with the editor's overlays.</li>
 </ol>
 <p>For a deeper walk through the shape and voxel passes, read <a href="/blogs/fabric-engine-shapes-without-meshes">Drawing Shapes Without Meshes</a>.</p>
-<p>Large tile-map worlds take their own path: a compute pass culls tiles and builds the instance list on the GPU, then the engine draws it with indirect draw calls and a dedicated global illumination pass.</p>
+<p>Large tile-map worlds are split into chunks, each with its own tree of shapes, so a frame only tests the chunks near the camera.</p>
 
 <h2>Engineering highlights</h2>
 
@@ -154,7 +154,7 @@
 <li><strong>Materials per node:</strong> color, roughness, metalness, index of refraction, subsurface scattering, emission, and animated procedural noise, with parent-relative transforms and animation limits on every node.</li>
 <li><strong>Rendering on its own thread:</strong> the render loop runs separately from the window's event loop, paced to 60 frames per second or unlocked.</li>
 <li><strong>Modular design:</strong> seven Rust crates, for core types, events, GPU pipelines, shaders, backgrounds, the engine runtime, and the Creator editor.</li>
-<li><strong>Shaders tested like code:</strong> every WGSL shader is parsed and validated with naga in <code>cargo test</code>, so a shader error fails the build instead of the running game.</li>
+<li><strong>Shaders tested like code:</strong> the engine's shader passes are parsed and validated with naga in <code>cargo test</code>, so a shader error fails the build instead of the running game.</li>
 <li><strong>Built on</strong> wgpu for GPU access and winit for windows and input.</li>
 <li>Developed in small, tested steps, using the continuous delivery practices from my book, <a href="/blogs/book_published_for_case_continuous_agile_software_engineering">CASE</a>.</li>
 </ul>
