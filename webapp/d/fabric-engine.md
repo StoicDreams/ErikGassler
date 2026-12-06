@@ -15,10 +15,10 @@ It powers **Faryn**, the studio's first game: an action-adventure inspired by th
 
 <webui-cards card-width="340">
     <webui-card name="Models built from math, not meshes" avatar="function" theme="primary">
-        Each model is a tree of nodes, and each node is a shape: a box, ellipsoid, cylinder, cone, pyramid, bowl, pipe, or hollow box. The GPU draws every node by solving the exact ray intersection with its shape for each pixel. There are no polygon meshes, and most surfaces are solved exactly rather than marched.
+        Each model is a tree of nodes, and each node is a shape: a box, ellipsoid, cylinder, cone, pyramid, bowl, pipe, or hollow box. The GPU draws every node by solving the exact ray intersection with its shape for each ray the camera casts. There are no polygon meshes, and most surfaces are solved exactly rather than marched.
     </webui-card>
     <webui-card name="A stylized 3D pixel-art look" avatar="cube" theme="primary">
-        Each node carries its own voxel grid, which moves and turns with the node, and the engine draws those voxels as cubes. The result is a tilt-shift, 3D pixel-art style built for Faryn, rather than a general-purpose look.
+        Every visible voxel of a model's surface is listed from its shape, moves and turns with the shape, and is drawn as a cube, lit from the world around it. The result is a tilt-shift, 3D pixel-art style built for Faryn, rather than a general-purpose look.
     </webui-card>
     <webui-card name="An editor as well as an engine" avatar="wrench" theme="primary">
         Fabric Creator is the desktop editor built on the engine, for building models, node hierarchies, scenes, tile maps, worlds, text, and characters, with on-screen handles and picking of whatever is under the cursor.
@@ -31,15 +31,16 @@ It powers **Faryn**, the studio's first game: an action-adventure inspired by th
 
 Fabric uses deferred rendering, as a chain of GPU passes:
 
-1. **Primary visibility:** a compute pass casts one exact ray per pixel against each node's real shape, recording the hit's position, normal, material, and node.
-2. **Global illumination:** irradiance probe grids around the camera, traced in fixed directions and updated over several frames, so indirect light settles without noise.
-3. **Shadows and reflections:** ray-traced sun shadows with soft edges, and mirror-like reflections on smooth surfaces.
-4. **Voxel look:** each node's voxel grid is drawn as instanced cubes at the window's resolution, with depth testing.
-5. **Resolve and post-processing:** combines the lighting, applies bloom, tilt-shift, exposure, and tonemapping, and composites the final frame with the editor's overlays.
+1. **Primary visibility:** a compute pass casts one exact ray per traced pixel against each node's real shape, recording the hit's position, normal, material, and node. The trace resolution is a pixel budget, so a game can choose a coarse one for its look (Faryn traces at 240 rows).
+2. **Global illumination:** two cascades of irradiance probes around the camera, traced in fixed directions and updated over several frames, so indirect light settles without noise.
+3. **Voxel light:** each listed voxel's light is worked out from rays cast from the voxel itself, kept per voxel in a light store, and eased in over a fraction of a second, so it is the same from every view.
+4. **Shadows and reflections:** ray-traced sun shadows with soft edges, and mirror-like reflections on smooth surfaces. A reflection that hits a voxel already in the light store takes its stored light, with no shadow rays of its own.
+5. **Voxel look:** every visible voxel of the shapes around the camera is drawn as a cube at the window's resolution, with depth testing. The voxel cache draws the rest, such as water, glass, and actors. Supersampling, from 1 to 2, can draw the finished picture larger first to smooth the cube edges.
+6. **Resolve and post-processing:** applies temporal anti-aliasing, bloom, tilt-shift, exposure, and tonemapping, and composites the final frame with the editor's overlays.
 
 For a deeper walk through the shape and voxel passes, read [Drawing Shapes Without Meshes](/blogs/fabric-engine-shapes-without-meshes).
 
-Large tile-map worlds are split into chunks, each with its own tree of shapes, so a frame only tests the chunks near the camera.
+Large tile-map worlds are stored as a grid of cells, grouped into bricks, so a frame only tests the cells near the camera.
 
 </webui-page-segment>
 

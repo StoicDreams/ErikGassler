@@ -53,7 +53,7 @@ I lead the UI work on several of Opyn Health's healthcare web applications, work
 
 My own game studio, where I develop games, development tools, and game engines in Rust.
 
-- Building **[Fabric Engine](/fabric-engine)**, a custom 3D engine and world-building suite written entirely in Rust on wgpu and winit. Its models are trees of mathematical shapes drawn exactly on the GPU instead of polygon meshes, rendered through a deferred pipeline with global illumination and screen-space voxelization. Watch the [introduction video](https://www.youtube.com/watch?v=Gn99fCoEPdM).
+- Building **[Fabric Engine](/fabric-engine)**, a custom 3D engine and world-building suite written entirely in Rust on wgpu and winit. Its models are trees of mathematical shapes drawn exactly on the GPU instead of polygon meshes, rendered through a deferred pipeline with global illumination, reflections, and a voxel look drawn from the shapes themselves. Watch the [introduction video](https://www.youtube.com/watch?v=Gn99fCoEPdM).
 - Building **Faryn**, the studio's first game and the proving ground for the engine.
 - Ship engine features and optimizations in small steps, with production updates daily.
 
