@@ -40,8 +40,8 @@ A lightweight, cross-platform desktop tool for project documentation, scripts, a
 </webui-feature>
 
 <webui-cards card-width="300">
-    <webui-card name="Task Manager" avatar="list">
-        <webui-loop-video src="https://www.taskproxy.com/video/loops/task-manager.mp4" poster="https://www.taskproxy.com/video/loops/task-manager.webp" alt="The Task Manager's Orphaned preset finding a Storybook server left running"></webui-loop-video>
+    <webui-card name="Processes" avatar="list">
+        <webui-loop-video src="https://www.taskproxy.com/video/loops/processes.mp4" poster="https://www.taskproxy.com/video/loops/processes.webp" alt="Processes' Orphaned preset finding a Storybook server left running, with its details and Stop buttons"></webui-loop-video>
 
         Finds dev servers and tools left running, and stops them.
     </webui-card>
