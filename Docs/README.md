@@ -1,6 +1,6 @@
 # Erik Gassler
 
-[Version: 0.1.54](https://github.com/StoicDreams/ErikGassler)
+[Version: 0.1.55](https://github.com/StoicDreams/ErikGassler)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
