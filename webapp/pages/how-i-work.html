@@ -59,17 +59,17 @@
 	<meta name="theme-color" content="#14111c" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="How I build software: small changes shipped to production continuously, automated tests on every deploy, measured performance, and teams that learn as they go.">
+	<meta name="description" content="How Erik Gassler builds and runs his projects: small changes, automated tests on every deploy, measured speed, and bugs fixed before anything new.">
 
 	<meta property="og:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
 	<meta property="og:title" content="How I Work: Small, tested changes, shipped continuously">
 	<meta property="og:url" content="https://www.erikgassler.com/how-i-work">
-	<meta property="og:description" content="How I build software: small changes shipped to production continuously, automated tests on every deploy, measured performance, and teams that learn as they go.">
+	<meta property="og:description" content="How Erik Gassler builds and runs his projects: small changes, automated tests on every deploy, measured speed, and bugs fixed before anything new.">
 
 	<meta name="twitter:title" content="How I Work: Small, tested changes, shipped continuously">
 	<meta name="twitter:url" content="https://www.erikgassler.com/how-i-work">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="How I build software: small changes shipped to production continuously, automated tests on every deploy, measured performance, and teams that learn as they go.">
+	<meta name="twitter:description" content="How Erik Gassler builds and runs his projects: small changes, automated tests on every deploy, measured speed, and bugs fixed before anything new.">
 	<meta name="twitter:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
 
 	<script type="application/ld+json">
@@ -80,7 +80,7 @@
 		"url": "https://www.erikgassler.com/",
 		"image": "https://cdn.myfi.ws/img/eg/me_512.png",
 		"jobTitle": "Principal Software Engineer",
-		"description": "Principal-level software engineer with 19 years of shipping production software, from Rust game engines to healthcare web platforms.",
+		"description": "Erik Gassler builds software from scratch: a voxel adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework.",
 		"knowsAbout": ["Rust", "WebGPU", "wgpu", "WebAssembly", "Game engine development", "C#", "Blazor", "JavaScript", "TypeScript", "Azure", "Continuous delivery", "Performance optimization"],
 		"sameAs": [
 			"https://www.linkedin.com/in/erikgassler",
@@ -107,66 +107,46 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/pinned-side.min.js" crossorigin="anonymous" />
-	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/theme-selector.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="19efa5cfc3">
+	<meta name="webui-prerender" content="cd84defa67">
 </head>
 
 <body>
 	<webui-app-config src="appConfig.json"></webui-app-config>
 	<webui-app data-removeclass=".nav|open;.shared|open">
 		<div data-prerendered>
-<p>I build software in small, tested steps and ship each one to production as soon as it is ready. I've refined this way of working over my career and wrote it up as a book, <a href="/blogs/book_published_for_case_continuous_agile_software_engineering">CASE: Continuous Agile Software Engineering</a>. This page shows what it looks like in practice, and the results it has produced.</p>
+<p>I have a game, a desktop app, and about two dozen websites to look after. These are the habits that make that possible.</p>
+
+
+<h3>Go deeper</h3>
+<p>I wrote these practices up as a book, and keep them in full on their own site.</p>
+
+<p>The CASE book
+SoftwareStandards.dev</p>
+
 
 <h2>Ship small, ship often</h2>
 
-<p>Every change is small enough to review, test, and release on its own, so problems are found while they are still small, and users get improvements as soon as they exist.</p>
-<ul>
-<li><strong>At General Services Corp</strong>, I pushed to production several times a day. The reporting portal I built went live with its first reports in its first week of development, then grew to hundreds of reports.</li>
-<li><strong>On Fabric Engine</strong>, I ship engine features and optimizations in hours or days, not in large batches.</li>
-<li><strong>On my own sites</strong>, every push to main deploys, so a fix goes live as soon as its tests pass.</li>
-</ul>
+<p>Every change is small enough to review, test, and release on its own. Faryn gets new features and optimizations in hours or days, not in large batches. On my sites, every push to main deploys, so a fix is live as soon as its tests pass.</p>
 
 <h2>Let tests decide what ships</h2>
 
-<p>Shipping often only works if each release is safe, so the checks are automated and run every time.</p>
-<ul>
-<li><strong>Every deploy of my sites runs its Playwright tests first</strong>, and a failing test stops the deploy.</li>
-<li><strong>The Web UI framework can't add a component or method without tests</strong>, because a coverage test fails until they exist. See the <a href="/case-studies/web-ui">Web UI case study</a>.</li>
-<li><strong>Fabric Engine validates every shader in <code>cargo test</code></strong>, so a shader error fails the build instead of the running game.</li>
-</ul>
+<p>Shipping often only works if each release is safe. Every site runs its tests before it deploys, and one failure stops it. Web UI can't gain a component without tests, and Faryn's engine checks its shaders in <code>cargo test</code>, so a shader error fails the build instead of the game.</p>
 
-<h2>Measure performance, and treat slowness as a bug</h2>
+<h2>Fix bugs first</h2>
 
-<p>Speed is a feature users notice first, so I set a standard and hold to it.</p>
-<ul>
-<li><strong>At General Services Corp</strong>, every browser-to-server request had to finish in under 100 ms, and anything over 300 ms was treated as an urgent bug, across hundreds of reports.</li>
-<li><strong>At Microsoft</strong>, I prototyped and partly built a re-architecture of a customer-facing reporting service, bringing queries that took from tens of seconds up to hundreds of minutes down to between milliseconds and a few seconds.</li>
-</ul>
+<p>Bugs don't go on a backlog. A bug comes before any new feature, and the fix comes with a test that keeps it from coming back.</p>
 
-<h2>Keep it simple</h2>
+<h2>Treat slow as broken</h2>
 
-<p>The simplest thing that delivers value is usually the easiest to change later. In practice that means removing boilerplate instead of copying it: a layout used in more than one place becomes one shared component, and unused code is deleted rather than kept "just in case".</p>
+<p>Speed is a feature, so I set a limit and hold to it. On a reporting portal I built at General Services Corp, every request had to finish in under 100 ms, and anything over 300 ms was an urgent bug.</p>
 
-<h2>Grow the team, not just the code</h2>
+<h2>Build it once</h2>
 
-<ul>
-<li><strong>At Microsoft</strong>, I ran training sessions on unit testing and test-driven development, and mentored a new graduate engineer who went on to become the team's UI lead.</li>
-<li><strong>At SoftRock</strong>, I moved the team toward object-oriented code and consistent best practices, and within six months of first learning ColdFusion I was teaching new parts of the language to experienced ColdFusion developers.</li>
-</ul>
-
-
-
-<p>Erik is an out of the box thinker and a great collaborator.</p>
-
-<h3>Learn more</h3>
-
-<p>The twelve tenets of CASE
-The CASE book
-SoftwareStandards.dev</p>
+<p>A layout used in two places becomes one shared component, so a fix reaches every site at once. Code nobody uses gets deleted, not kept "just in case".</p>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
 			<webui-flex justify="center" slot="header">

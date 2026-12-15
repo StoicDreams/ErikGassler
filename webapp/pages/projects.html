@@ -17,7 +17,7 @@
 			gtag('config', 'G-LQEBP3P6LD');
 		}
 	</script>
-	<title>Projects: Tools, frameworks, and platforms I've built</title>
+	<title>Projects: Things I've made, and where to try them</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
@@ -59,17 +59,17 @@
 	<meta name="theme-color" content="#14111c" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="Screenshots and clips of software I build: Fabric Engine, Task Proxy, Task Story, Blue Cherub, Vocal Bin, Ap Tul, and the Web UI framework.">
+	<meta name="description" content="Screenshots and clips of software I build: the game Faryn, Task Proxy, Task Story, Blue Cherub, Vocal Bin, Ap Tul, and the Web UI framework.">
 
 	<meta property="og:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
-	<meta property="og:title" content="Projects: Tools, frameworks, and platforms I've built">
+	<meta property="og:title" content="Projects: Things I've made, and where to try them">
 	<meta property="og:url" content="https://www.erikgassler.com/projects">
-	<meta property="og:description" content="Screenshots and clips of software I build: Fabric Engine, Task Proxy, Task Story, Blue Cherub, Vocal Bin, Ap Tul, and the Web UI framework.">
+	<meta property="og:description" content="Screenshots and clips of software I build: the game Faryn, Task Proxy, Task Story, Blue Cherub, Vocal Bin, Ap Tul, and the Web UI framework.">
 
-	<meta name="twitter:title" content="Projects: Tools, frameworks, and platforms I've built">
+	<meta name="twitter:title" content="Projects: Things I've made, and where to try them">
 	<meta name="twitter:url" content="https://www.erikgassler.com/projects">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="Screenshots and clips of software I build: Fabric Engine, Task Proxy, Task Story, Blue Cherub, Vocal Bin, Ap Tul, and the Web UI framework.">
+	<meta name="twitter:description" content="Screenshots and clips of software I build: the game Faryn, Task Proxy, Task Story, Blue Cherub, Vocal Bin, Ap Tul, and the Web UI framework.">
 	<meta name="twitter:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
 
 	<script type="application/ld+json">
@@ -80,7 +80,7 @@
 		"url": "https://www.erikgassler.com/",
 		"image": "https://cdn.myfi.ws/img/eg/me_512.png",
 		"jobTitle": "Principal Software Engineer",
-		"description": "Principal-level software engineer with 19 years of shipping production software, from Rust game engines to healthcare web platforms.",
+		"description": "Erik Gassler builds software from scratch: a voxel adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework.",
 		"knowsAbout": ["Rust", "WebGPU", "wgpu", "WebAssembly", "Game engine development", "C#", "Blazor", "JavaScript", "TypeScript", "Azure", "Continuous delivery", "Performance optimization"],
 		"sameAs": [
 			"https://www.linkedin.com/in/erikgassler",
@@ -115,23 +115,56 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/theme-selector.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/youtube.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="2211b68ea2">
+	<meta name="webui-prerender" content="cde0d7a4f6">
 </head>
 
 <body>
 	<webui-app-config src="appConfig.json"></webui-app-config>
 	<webui-app data-removeclass=".nav|open;.shared|open">
 		<div data-prerendered>
-<p>Alongside my day job, I build and run my own software through my companies, Stoic Dreams and Wyrdloom Studios. These projects are where I set my own standards: small, tested changes that deploy automatically, and tools that remove friction for the people using them.</p>
-<p>The screenshots and clips below load straight from each live site, which captures them from its real interface when it releases, so they show each site as it is today.</p>
+<p>I build and run my own projects through my companies, Stoic Dreams and Wyrdloom Studios. Most of my projects have a site you can open and try right now.</p>
+<p>The website and app screenshots and clips below load straight from each project's live site. Each site captures its own screenshots from its real interface when it releases, so you're seeing the project as it is today.</p>
 
-<h2>Fabric Engine</h2>
+<h2>Faryn</h2>
 
-<p>A 3D game engine and world-building suite in Rust and WGSL. Models are trees of mathematical shapes drawn exactly on the GPU, then snapped to a voxel grid for a stylized 3D pixel-art look. It powers Faryn, Wyrdloom Studios' first game.</p>
-<p><strong>Rust, WGSL, wgpu, winit</strong></p>
+<p>An action-adventure inspired by the 8-bit and 16-bit classics, in a world built from tiny cubes. It's the first game from my studio, Wyrdloom Studios. It's very early in development, and I'm still testing ideas for how it looks and plays, but you can try the free demo on Steam.</p>
+<p><strong>Rust, on my own engine</strong></p>
 
-<p>How it works
-Drawing shapes without meshes</p>
+<p>Play the free demo
+About the demo
+farynthegame.com</p>
+
+
+
+
+<img src="https://www.farynthegame.com/img/faryn/shrine.webp" alt="Faryn by the shore, near the first buildings">
+<p>Wake on a quiet beach and find out where you are.</p>
+
+
+<img src="https://www.farynthegame.com/img/faryn/forest-goblin.webp" alt="Faryn meets a goblin among the trees">
+<p>Aim the sword yourself. One clean hit ends a fight.</p>
+
+
+<img src="https://www.farynthegame.com/img/faryn/manual-map.webp" alt="The instruction booklet's world map and how to play">
+<p>The manual's pages are scattered around the world.</p>
+
+
+<h3>How I'm making it</h3>
+
+<p>I make Faryn with two tools I'm building alongside the game. <strong>Fabric Engine</strong> draws the world, working out every shape and its light with math instead of 3D meshes. <strong>Fabric Creator</strong> is the editor where I paint the maps and build the models. Both tools are for my own use, and both change as the game does. If you're curious, read <a href="/blogs/fabric-engine-shapes-without-meshes">how the engine draws Faryn's world</a>.</p>
+
+
+
+<img src="https://www.wyrdloom.com/img/fabric/creator-map-render.webp" alt="Fabric Creator's Map view, painting the world's tile map">
+<p>Maps are painted tile by tile, in the same look the game has.</p>
+
+
+<img src="https://www.wyrdloom.com/img/fabric/creator-goblin-render.webp" alt="Fabric Creator's Model view, showing the goblin model">
+<p>Every creature is put together from simple shapes.</p>
+
+
+<img src="https://www.wyrdloom.com/img/fabric/creator-game-tools.webp" alt="Fabric Creator's toolbox, with game, project, tile map, model, and studio tools side by side">
+<p>The editor's tools sit in their own window, beside the game.</p>
 
 
 <h2>Task Proxy</h2>
@@ -162,13 +195,14 @@ Source on GitHub</p>
 
 <h2>Vocal Bin</h2>
 
-<p>A speech synthesizer I'm writing from scratch, with no recordings and no AI. Type English and hear it read aloud, shape the voice with sliders, and save WAV files. It is a classic formant synthesizer, a voice source feeding filters that shape each sound, written in Rust and run in the browser as WebAssembly in an AudioWorklet.</p>
+<p>Vocal Bin is a project I'm doing just for fun, because I like experimenting with this kind of technology. It's a speech synthesizer I'm writing from scratch, with no recordings and no AI.</p>
+<p>Type English and hear it read aloud, shape the voice with sliders, and save WAV files. It is a classic formant synthesizer, a voice source feeding filters that shape each sound, written in Rust and run in the browser as WebAssembly in an AudioWorklet.</p>
 <p><strong>Rust, WebAssembly, Web Audio</strong></p>
 <p>vocalbin.com</p>
 
 <h2>Task Story</h2>
 
-<p>Project management for software teams that ship in short, continuous iterations. Teams define the problem first, try more than one solution, and track the tasks behind each one, the workflow from my book, <a href="/blogs/book_published_for_case_continuous_agile_software_engineering">CASE</a>. I'm rebuilding it on Web UI, replacing the earlier Blazor app.</p>
+<p>Project management for software teams that ship in short, continuous iterations. Teams define the problem first, try more than one solution, and track the tasks behind each one, the workflow from my book, <a href="/blogs/book_published_for_case_continuous_agile_software_engineering">CASE</a>.</p>
 <p><strong>JavaScript, Web UI</strong></p>
 <p>taskstory.com</p>
 
@@ -195,15 +229,6 @@ Source on GitHub</p>
 
 <p>A testing framework for C# and .NET that standardizes Arrange, Act, Assert tests, with an extension for testing Blazor components built on bUnit.</p>
 <p><strong>C#, .NET, Blazor, bUnit</strong></p>
-
-
-<h2>Writing</h2>
-
-<ul>
-<li><strong><a href="/blogs/book_published_for_case_continuous_agile_software_engineering">CASE: Continuous Agile Software Engineering</a></strong>, my book on the practices I use to ship continuously, and its <a href="/software-engineering-standards-and-practices">twelve tenets</a>.</li>
-<li><a href="https://www.softwarestandards.dev">SoftwareStandards.dev</a>, a site documenting those standards and practices in more depth.</li>
-<li>More articles on my <a href="/publications">publications</a> page.</li>
-</ul>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
 			<webui-flex justify="center" slot="header">
@@ -218,7 +243,7 @@ Source on GitHub</p>
 				<webui-icon icon="hamburger"></webui-icon>
 			</button>
 			<h1 data-subscribe="page-title:innerHTML">Projects</h1>
-			<h2 data-subscribe="page-subtitle:innerHTML">Tools, frameworks, and platforms I've built</h2>
+			<h2 data-subscribe="page-subtitle:innerHTML">Things I've made, and where to try them</h2>
 			<webui-flex grow></webui-flex>
 			<webui-theme-selector title="Choose a theme" data-title="Theme" data-toggleclass=".shared|open">
 				<option value="" data-colors="#14111c #ff5c8a #ff8a3d">Voxel Dusk</option>

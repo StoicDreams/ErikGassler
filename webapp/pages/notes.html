@@ -17,7 +17,7 @@
 			gtag('config', 'G-LQEBP3P6LD');
 		}
 	</script>
-	<title>Publications</title>
+	<title>Notes: How the things I make work</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
@@ -59,17 +59,17 @@
 	<meta name="theme-color" content="#14111c" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="My book, CASE: Continuous Agile Software Engineering, and articles I've written on software development and UI frameworks.">
+	<meta name="description" content="Erik Gassler's articles on how his projects are built, from drawing 3D shapes without meshes to rebuilding a web framework, plus his book, CASE.">
 
 	<meta property="og:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
-	<meta property="og:title" content="Publications">
-	<meta property="og:url" content="https://www.erikgassler.com/publications">
-	<meta property="og:description" content="My book, CASE: Continuous Agile Software Engineering, and articles I've written on software development and UI frameworks.">
+	<meta property="og:title" content="Notes: How the things I make work">
+	<meta property="og:url" content="https://www.erikgassler.com/notes">
+	<meta property="og:description" content="Erik Gassler's articles on how his projects are built, from drawing 3D shapes without meshes to rebuilding a web framework, plus his book, CASE.">
 
-	<meta name="twitter:title" content="Publications">
-	<meta name="twitter:url" content="https://www.erikgassler.com/publications">
+	<meta name="twitter:title" content="Notes: How the things I make work">
+	<meta name="twitter:url" content="https://www.erikgassler.com/notes">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="My book, CASE: Continuous Agile Software Engineering, and articles I've written on software development and UI frameworks.">
+	<meta name="twitter:description" content="Erik Gassler's articles on how his projects are built, from drawing 3D shapes without meshes to rebuilding a web framework, plus his book, CASE.">
 	<meta name="twitter:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
 
 	<script type="application/ld+json">
@@ -80,7 +80,7 @@
 		"url": "https://www.erikgassler.com/",
 		"image": "https://cdn.myfi.ws/img/eg/me_512.png",
 		"jobTitle": "Principal Software Engineer",
-		"description": "Principal-level software engineer with 19 years of shipping production software, from Rust game engines to healthcare web platforms.",
+		"description": "Erik Gassler builds software from scratch: a voxel adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework.",
 		"knowsAbout": ["Rust", "WebGPU", "wgpu", "WebAssembly", "Game engine development", "C#", "Blazor", "JavaScript", "TypeScript", "Azure", "Continuous delivery", "Performance optimization"],
 		"sameAs": [
 			"https://www.linkedin.com/in/erikgassler",
@@ -89,11 +89,14 @@
 		]
 	}
 	</script>
-	<link rel="canonical" href="https://www.erikgassler.com/publications" />
+	<link rel="canonical" href="https://www.erikgassler.com/notes" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/books.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/card.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/cards.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
@@ -106,33 +109,52 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/pinned-side.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/theme-selector.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="5ef7d4480f">
+	<meta name="webui-prerender" content="3a6495d59b">
 </head>
 
 <body>
 	<webui-app-config src="appConfig.json"></webui-app-config>
 	<webui-app data-removeclass=".nav|open;.shared|open">
 		<div data-prerendered>
-<p>Welcome to my publications page. Here you will find links to my book and articles I've written over the years.</p>
-<p>I typically publish articles on medium.com - access my profile <a href="https://medium.erikgassler.com">here</a></p>
+<p>I write about the parts of my projects that were hard to work out, and about how I build them. I also post some articles on <a href="https://medium.erikgassler.com">Medium</a>.</p>
 
-<h2>Books</h2>
 
-<p>| |
---- | --- | ---
-| <a href="https://www.amazon.com/dp/B0C47LV1Y8">CASE: Continuous Agile Software Engineering</a> |</p>
+<h3>My book</h3>
+<p><a href="/blogs/book_published_for_case_continuous_agile_software_engineering">What the book is about</a></p>
 
-<h2>Articles</h2>
+<h2>Latest</h2>
 
-<p>| |
---- | --- | ---
-| <a href="/case-studies/web-ui">Case Study: Web UI</a> |
-| <a href="/blogs/fabric-engine-shapes-without-meshes">Drawing Shapes Without Meshes</a> |
-| <a href="https://medium.com/@erikgassler/why-i-developed-a-new-ui-framework-ee5418c217c5">Why I developed a new UI framework</a> |</p>
+
+<p>December 2026. A free, very early look at the game I'm building on my own engine, and what I'm still working out.</p>
+
+
+<h2>How it's made</h2>
+
+
+<p>How Faryn's world is drawn from exact shapes on the GPU, with no polygons, and turned into voxels.</p>
+
+
+<p>Why I rebuilt my web framework from Rust to plain JavaScript, and how about two dozen sites share it safely.</p>
+
+
+<p>The thinking behind Web UI, on Medium.</p>
+
+
+<h2>How I build</h2>
+
+
+<p>Small changes, automated tests, and shipping as soon as something is ready.</p>
+
+
+<p>My standards and practices in full, with a page for each of the twelve tenets in the book.</p>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
 			<webui-flex justify="center" slot="header">
@@ -146,8 +168,8 @@
 			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
 				<webui-icon icon="hamburger"></webui-icon>
 			</button>
-			<h1 data-subscribe="page-title:innerHTML">Publications</h1>
-			<h2 data-subscribe="page-subtitle:innerHTML"></h2>
+			<h1 data-subscribe="page-title:innerHTML">Notes</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">How the things I make work</h2>
 			<webui-flex grow></webui-flex>
 			<webui-theme-selector title="Choose a theme" data-title="Theme" data-toggleclass=".shared|open">
 				<option value="" data-colors="#14111c #ff5c8a #ff8a3d">Voxel Dusk</option>

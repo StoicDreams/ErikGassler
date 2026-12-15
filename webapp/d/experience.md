@@ -1,6 +1,6 @@
 <webui-data data-page-title="Experience" data-page-subtitle="19 years of shipping production software"></webui-data>
 <webui-data data-page-description="19 years of shipping production software at Microsoft, Opyn Health, Costco, and more: roles, dates, and the results I delivered."></webui-data>
-<webui-data data-page-next-page='{"name":"Fabric Engine","href":"/fabric-engine"}'></webui-data>
+<webui-data data-page-next-page='{"name":"Projects","href":"/projects"}'></webui-data>
 
 <webui-pinned-side>
 <webui-page-segment elevation="10">
@@ -24,6 +24,10 @@ For the full record, see my [LinkedIn profile](https://www.linkedin.com/in/erikg
 - **General Services Corp** · 2016 to 2018<br>Senior Software Engineer
 - **SoftRock** · 2011 to 2016<br>Software Engineer II
 - **Opinions R Fun** · 2007 to 2008<br>Website Manager
+
+<webui-quote theme="tertiary" cite="Joel Ferreira, LinkedIn recommendation">
+    Erik is an out of the box thinker and a great collaborator.
+</webui-quote>
 
 </webui-page-segment>
 
@@ -51,10 +55,10 @@ I lead the UI work on several of Opyn Health's healthcare web applications, work
 
 **Mar 2026 to present · Remote**
 
-My own game studio, where I develop games, development tools, and game engines in Rust.
+My own game studio, where I make games in Rust.
 
-- Building **[Fabric Engine](/fabric-engine)**, a custom 3D engine and world-building suite written entirely in Rust on wgpu and winit. Its models are trees of mathematical shapes drawn exactly on the GPU instead of polygon meshes, rendered through a deferred pipeline with global illumination, reflections, and a voxel look drawn from the shapes themselves. Watch the [introduction video](https://www.youtube.com/watch?v=Gn99fCoEPdM).
-- Building **Faryn**, the studio's first game and the proving ground for the engine.
+- Building **Faryn**, the studio's first game, with a [free early demo](/blogs/faryn-demo-on-steam) on Steam since December 2026.
+- Building the custom 3D engine it runs on, written entirely in Rust on wgpu and winit. Its models are trees of mathematical shapes drawn exactly on the GPU instead of polygon meshes, with ray-traced light and a voxel look. Read [how it draws them](/blogs/fabric-engine-shapes-without-meshes).
 - Ship engine features and optimizations in small steps, with production updates daily.
 
 **Technologies:** Rust, WGSL, wgpu, winit

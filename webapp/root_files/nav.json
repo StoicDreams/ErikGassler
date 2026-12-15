@@ -5,43 +5,23 @@
         "url": "/"
     },
     {
-        "name": "Experience",
-        "icon": "briefcase",
-        "url": "/experience"
-    },
-    {
-        "name": "Fabric Engine",
-        "icon": "cube",
-        "url": "/fabric-engine"
-    },
-    {
         "name": "Projects",
         "icon": "toolbox",
         "url": "/projects"
     },
     {
-        "name": "How I Work",
-        "icon": "compass",
-        "url": "/how-i-work"
+        "name": "Faryn",
+        "icon": "gamepad",
+        "url": "/blogs/faryn-demo-on-steam"
     },
     {
-        "name": "Services",
-        "icon": "handshake",
-        "url": "/services"
-    },
-    {
-        "name": "Writing",
+        "name": "Notes",
         "icon": "circle_feather|theme:primary|backing|inverted",
         "children": [
             {
-                "name": "Publications",
+                "name": "All Notes",
                 "icon": "book-open",
-                "url": "/publications"
-            },
-            {
-                "name": "Case Study: Web UI",
-                "icon": "newspaper",
-                "url": "/case-studies/web-ui"
+                "url": "/notes"
             },
             {
                 "name": "Shapes Without Meshes",
@@ -49,21 +29,37 @@
                 "url": "/blogs/fabric-engine-shapes-without-meshes"
             },
             {
+                "name": "Rebuilding Web UI",
+                "icon": "newspaper",
+                "url": "/case-studies/web-ui"
+            },
+            {
+                "name": "How I Work",
+                "icon": "compass",
+                "url": "/how-i-work"
+            },
+            {
                 "name": "CASE Book",
                 "icon": "book",
                 "url": "/blogs/book_published_for_case_continuous_agile_software_engineering"
-            },
-            {
-                "name": "SWE Standards & Practices",
-                "icon": "scroll",
-                "url": "/software-engineering-standards-and-practices"
             }
         ]
     },
     {
         "name": "About",
-        "icon": "user",
-        "url": "/about"
+        "icon": "circle_user|theme:primary|backing|inverted",
+        "children": [
+            {
+                "name": "My Story",
+                "icon": "user",
+                "url": "/about"
+            },
+            {
+                "name": "Experience",
+                "icon": "briefcase",
+                "url": "/experience"
+            }
+        ]
     },
     {
         "name": "Contact",

@@ -1,6 +1,6 @@
 <webui-data data-page-title="About Erik" data-page-subtitle="How a self-taught developer got here"></webui-data>
-<webui-data data-page-description="How a self-taught developer went from a club DJ teaching himself PHP in 2007 to a principal-level software engineer building a Rust game engine."></webui-data>
-<webui-data data-page-next-page='{"name":"Projects","href":"/projects"}'></webui-data>
+<webui-data data-page-description="How a self-taught developer went from a club DJ teaching himself PHP in 2007 to building his own games in Rust."></webui-data>
+<webui-data data-page-next-page='{"name":"Contact","href":"/contact"}'></webui-data>
 
 <webui-sideimage src="https://cdn.myfi.ws/img/eg/me_256.webp" alt="Photo of Erik Gassler">
 
@@ -40,12 +40,12 @@ When SoftRock closed, its owner started General Services Corp and brought a few 
 
 My wife and I then moved to Washington, where I joined Microsoft as a contractor and soon moved to full-time. There I learned Azure, Azure DevOps, and React with TypeScript, and worked on enterprise products at a much larger scale.
 
-In 2022 I moved my own work to Rust, for its speed, memory safety, and fearless concurrency. Later that year I joined Opyn Health, where I now lead UI work on its healthcare web applications. In 2023 I published my book, [CASE: Continuous Agile Software Engineering](/blogs/book_published_for_case_continuous_agile_software_engineering), and in 2026 I founded Wyrdloom Studios to build games on my own Rust engine, [Fabric Engine](/fabric-engine).
+In 2022 I moved my own work to Rust, for its speed, memory safety, and fearless concurrency. Later that year I joined Opyn Health, where I now lead UI work on its healthcare web applications. In 2023 I published my book, [CASE: Continuous Agile Software Engineering](/blogs/book_published_for_case_continuous_agile_software_engineering), and in 2026 I founded Wyrdloom Studios to make games, starting with [Faryn](/blogs/faryn-demo-on-steam).
 
 </webui-sideimage>
 
 <webui-page-segment elevation="10">
 
-For the details of each role and what I delivered, see my [experience](/experience). To see what I'm building now, see my [projects](/projects).
+That brings the story up to now. See what I'm making on the [projects](/projects) page, or the details of each job on the [experience](/experience) page.
 
 </webui-page-segment>

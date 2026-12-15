@@ -1,6 +1,6 @@
 <webui-data data-page-title="CASE: Continuous Agile Software Engineering" data-page-subtitle="My book on shipping quality software continuously"></webui-data>
 <webui-data data-page-description="CASE: Continuous Agile Software Engineering, my book on practices for building quality software and shipping it continuously, in Kindle and print."></webui-data>
-<webui-data data-page-next-page='{"name":"Software Engineering Standards & Practices","href":"/software-engineering-standards-and-practices"}'></webui-data>
+<webui-data data-page-next-page='{"name":"How I Work","href":"/how-i-work"}'></webui-data>
 
 <webui-pinned-side>
 <webui-quote theme="info" cite="May 6th, 2023">
@@ -46,7 +46,7 @@ The book is for software engineers, team leads, and engineering managers who wan
 
 <webui-sideimage src="https://cdn.myfi.ws/v/Vecteezy/tangle-tangled-and-unraveled-abstract-metaphor-business3.svg" alt="">
 
-The book organizes these ideas into twelve tenets, each with three core principles. Read a [summary of the twelve tenets](/software-engineering-standards-and-practices), or visit [SoftwareStandards.dev](https://www.softwarestandards.dev) for the standards in more depth.
+The book organizes these ideas into twelve tenets, each with three core principles. Read about each one on [SoftwareStandards.dev](https://www.softwarestandards.dev).
 
 The book is available in [Kindle](https://www.amazon.com/dp/B0C4FX1F1S), [paperback](https://www.amazon.com/dp/B0C47LV1Y8), and [hardcover](https://www.amazon.com/dp/B0C47YGGYH) editions on Amazon.
 

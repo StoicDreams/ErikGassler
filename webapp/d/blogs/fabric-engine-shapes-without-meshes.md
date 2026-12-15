@@ -1,6 +1,6 @@
 <webui-data data-page-title="Drawing Shapes Without Meshes" data-page-subtitle="How Fabric Engine renders exact shapes on the GPU"></webui-data>
 <webui-data data-page-description="How Fabric Engine draws shapes without meshes: exact ray solves for the camera, then every visible voxel drawn and lit from the world, for pixel art."></webui-data>
-<webui-data data-page-next-page='{"name":"Fabric Engine","href":"/fabric-engine"}'></webui-data>
+<webui-data data-page-next-page='{"name":"Faryn Demo","href":"/blogs/faryn-demo-on-steam"}'></webui-data>
 
 <webui-pinned-side>
 <webui-page-segment elevation="10">

@@ -16,7 +16,7 @@ test.describe('app-books', () => {
 
     test('with link-to-blog it links to the announcement, which exists', async ({ page }) => {
         // No page uses link-to-blog at the moment, so add one to an existing page.
-        await openPage(page, '/publications');
+        await openPage(page, '/notes');
         await page.evaluate(() => {
             const books = document.createElement('app-books');
             books.setAttribute('link-to-blog', '');
@@ -38,12 +38,13 @@ test.describe('app-books', () => {
     });
 
     test('without cover it shows the announcement beside the cover', async ({ page }) => {
-        await openPage(page, '/publications');
+        await openPage(page, '/notes');
         await page.evaluate(() => {
             const books = document.createElement('app-books');
+            books.id = 'without-cover';
             document.querySelector('webui-page-segment').after(books);
         });
-        const books = page.locator('app-books');
+        const books = page.locator('#without-cover');
         await expect(books.locator('webui-quote')).toContainText('CASE: Continuous Agile Software Engineering');
         await expect(books.locator('img')).toHaveCount(1);
     });

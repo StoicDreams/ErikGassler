@@ -1,29 +1,74 @@
-<webui-data data-page-title="Projects" data-page-subtitle="Tools, frameworks, and platforms I've built"></webui-data>
-<webui-data data-page-description="Screenshots and clips of software I build: Fabric Engine, Task Proxy, Task Story, Blue Cherub, Vocal Bin, Ap Tul, and the Web UI framework."></webui-data>
-<webui-data data-page-next-page='{"name":"How I Work","href":"/how-i-work"}'></webui-data>
+<webui-data data-page-title="Projects" data-page-subtitle="Things I've made, and where to try them"></webui-data>
+<webui-data data-page-description="Screenshots and clips of software I build: the game Faryn, Task Proxy, Task Story, Blue Cherub, Vocal Bin, Ap Tul, and the Web UI framework."></webui-data>
+<webui-data data-page-next-page='{"name":"Notes","href":"/notes"}'></webui-data>
 
 <webui-page-segment elevation="10">
 
-Alongside my day job, I build and run my own software through my companies, Stoic Dreams and Wyrdloom Studios. These projects are where I set my own standards: small, tested changes that deploy automatically, and tools that remove friction for the people using them.
+I build and run my own projects through my companies, Stoic Dreams and Wyrdloom Studios. Most of my projects have a site you can open and try right now.
 
-The screenshots and clips below load straight from each live site, which captures them from its real interface when it releases, so they show each site as it is today.
+The website and app screenshots and clips below load straight from each project's live site. Each site captures its own screenshots from its real interface when it releases, so you're seeing the project as it is today.
 
 </webui-page-segment>
 
-## Fabric Engine
+## Faryn
 
 <webui-feature>
-<webui-youtube slot="media" video="Gn99fCoEPdM" label="Fabric Engine introduction video"></webui-youtube>
+<webui-youtube slot="media" video="NhVo5bzAjYU" label="Faryn early gameplay demo video"></webui-youtube>
 
-A 3D game engine and world-building suite in Rust and WGSL. Models are trees of mathematical shapes drawn exactly on the GPU, then snapped to a voxel grid for a stylized 3D pixel-art look. It powers Faryn, Wyrdloom Studios' first game.
+An action-adventure inspired by the 8-bit and 16-bit classics, in a world built from tiny cubes. It's the first game from my studio, Wyrdloom Studios. It's very early in development, and I'm still testing ideas for how it looks and plays, but you can try the free demo on Steam.
 
-**Rust, WGSL, wgpu, winit**
+**Rust, on my own engine**
 
 <webui-flex gap="2" wrap>
-    <webui-link href="/fabric-engine" icon="cube">How it works</webui-link>
-    <webui-link href="/blogs/fabric-engine-shapes-without-meshes" icon="newspaper">Drawing shapes without meshes</webui-link>
+    <webui-link href="https://store.steampowered.com/app/4514940/Faryn/" target="_blank" icon="steam">Play the free demo</webui-link>
+    <webui-link href="/blogs/faryn-demo-on-steam" icon="gamepad">About the demo</webui-link>
+    <webui-link href="https://www.farynthegame.com" target="_blank" icon="globe">farynthegame.com</webui-link>
 </webui-flex>
 </webui-feature>
+
+<webui-cards card-width="300">
+    <webui-card name="Explore" avatar="compass">
+        <img src="https://www.farynthegame.com/img/faryn/shrine.webp" alt="Faryn by the shore, near the first buildings">
+
+        Wake on a quiet beach and find out where you are.
+    </webui-card>
+    <webui-card name="Fight" avatar="sword">
+        <img src="https://www.farynthegame.com/img/faryn/forest-goblin.webp" alt="Faryn meets a goblin among the trees">
+
+        Aim the sword yourself. One clean hit ends a fight.
+    </webui-card>
+    <webui-card name="Piece it together" avatar="book-open">
+        <img src="https://www.farynthegame.com/img/faryn/manual-map.webp" alt="The instruction booklet's world map and how to play">
+
+        The manual's pages are scattered around the world.
+    </webui-card>
+</webui-cards>
+
+### How I'm making it
+
+<webui-page-segment elevation="10">
+
+I make Faryn with two tools I'm building alongside the game. **Fabric Engine** draws the world, working out every shape and its light with math instead of 3D meshes. **Fabric Creator** is the editor where I paint the maps and build the models. Both tools are for my own use, and both change as the game does. If you're curious, read [how the engine draws Faryn's world](/blogs/fabric-engine-shapes-without-meshes).
+
+</webui-page-segment>
+
+<webui-cards card-width="300">
+    <webui-card name="Painting the world" avatar="paintbrush">
+        <img src="https://www.wyrdloom.com/img/fabric/creator-map-render.webp" alt="Fabric Creator's Map view, painting the world's tile map">
+
+        Maps are painted tile by tile, in the same look the game has.
+    </webui-card>
+    <webui-card name="Building a goblin" avatar="cube">
+        <img src="https://www.wyrdloom.com/img/fabric/creator-goblin-render.webp" alt="Fabric Creator's Model view, showing the goblin model">
+
+        Every creature is put together from simple shapes.
+    </webui-card>
+    <webui-card name="The toolbox" avatar="wrench">
+        <img src="https://www.wyrdloom.com/img/fabric/creator-game-tools.webp" alt="Fabric Creator's toolbox, with game, project, tile map, model, and studio tools side by side">
+
+        The editor's tools sit in their own window, beside the game.
+    </webui-card>
+</webui-cards>
 
 ## Task Proxy
 
@@ -72,7 +117,9 @@ A free animation studio in the browser. Rig any SVG drawing by giving its parts 
 
 <webui-feature src="https://www.vocalbin.com/img/screenshots/pages/text-to-speech.png" href="https://www.vocalbin.com" alt="Vocal Bin's Text to Speech tool, with sliders for pitch, speed, intonation, and voice quality" reverse>
 
-A speech synthesizer I'm writing from scratch, with no recordings and no AI. Type English and hear it read aloud, shape the voice with sliders, and save WAV files. It is a classic formant synthesizer, a voice source feeding filters that shape each sound, written in Rust and run in the browser as WebAssembly in an AudioWorklet.
+Vocal Bin is a project I'm doing just for fun, because I like experimenting with this kind of technology. It's a speech synthesizer I'm writing from scratch, with no recordings and no AI.
+
+Type English and hear it read aloud, shape the voice with sliders, and save WAV files. It is a classic formant synthesizer, a voice source feeding filters that shape each sound, written in Rust and run in the browser as WebAssembly in an AudioWorklet.
 
 **Rust, WebAssembly, Web Audio**
 
@@ -83,7 +130,7 @@ A speech synthesizer I'm writing from scratch, with no recordings and no AI. Typ
 
 <webui-feature src="https://www.taskstory.com/img/screenshots/dashboard.png" href="https://www.taskstory.com" alt="The Task Story dashboard, with a team's tasks, solutions, and problems side by side">
 
-Project management for software teams that ship in short, continuous iterations. Teams define the problem first, try more than one solution, and track the tasks behind each one, the workflow from my book, [CASE](/blogs/book_published_for_case_continuous_agile_software_engineering). I'm rebuilding it on Web UI, replacing the earlier Blazor app.
+Project management for software teams that ship in short, continuous iterations. Teams define the problem first, try more than one solution, and track the tasks behind each one, the workflow from my book, [CASE](/blogs/book_published_for_case_continuous_agile_software_engineering).
 
 **JavaScript, Web UI**
 
@@ -125,13 +172,3 @@ A library of over 30 privacy-focused browser tools: image conversion and resizin
         **C#, .NET, Blazor, bUnit**
     </webui-card>
 </webui-cards>
-
-## Writing
-
-<webui-page-segment elevation="10">
-
-- **[CASE: Continuous Agile Software Engineering](/blogs/book_published_for_case_continuous_agile_software_engineering)**, my book on the practices I use to ship continuously, and its [twelve tenets](/software-engineering-standards-and-practices).
-- [SoftwareStandards.dev](https://www.softwarestandards.dev), a site documenting those standards and practices in more depth.
-- More articles on my [publications](/publications) page.
-
-</webui-page-segment>

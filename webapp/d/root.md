@@ -1,22 +1,16 @@
-<webui-data data-page-title="Erik Gassler" data-page-subtitle="Principal Software Engineer"></webui-data>
-<webui-data data-page-description="Erik Gassler, principal software engineer with 19 years shipping production software, from Rust game engines to healthcare web. Open to Principal roles."></webui-data>
-<webui-data data-page-next-page='{"name":"Experience","href":"/experience"}'></webui-data>
+<webui-data data-page-title="Erik Gassler" data-page-subtitle="Software, built from scratch"></webui-data>
+<webui-data data-page-description="Erik Gassler builds software from scratch: a voxel adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework."></webui-data>
+<webui-data data-page-next-page='{"name":"Projects","href":"/projects"}'></webui-data>
 
 <webui-pinned-side>
 <webui-page-segment elevation="10">
 <webui-media src="https://cdn.myfi.ws/img/eg/me_256.webp" alt="Photo of Erik Gassler" round>
 
-## I build fast, reliable software, from Rust engines to production web platforms
+## I build software from scratch
 
-I'm a principal-level software engineer with 19 years of shipping production software. I lead UI work on healthcare web applications at Opyn Health, and I'm building **Fabric Engine**, a 3D engine written in Rust, at my studio, Wyrdloom Studios.
+A voxel adventure game. A speech synthesizer with no recordings and no AI. An animation studio that runs in your browser. A desktop app for scripts and git. And the web framework this site runs on.
 
-I'm open to **Principal and Staff engineering roles**, and to **contract work**.
-
-<webui-flex gap="2" class="mt-3" wrap>
-    <webui-link href="https://www.linkedin.com/in/erikgassler" target="_blank" start-icon="linkedin">LinkedIn</webui-link>
-    <webui-link href="https://github.com/StoicDreams" target="_blank" start-icon="github">GitHub</webui-link>
-    <webui-link href="/contact" start-icon="envelope">Contact me</webui-link>
-</webui-flex>
+I make developer tools and websites at **Stoic Dreams**, and games at **Wyrdloom Studios**. This is where I show what I'm making and how it works.
 
 </webui-media>
 </webui-page-segment>
@@ -25,61 +19,58 @@ I'm open to **Principal and Staff engineering roles**, and to **contract work**.
 
 ### What I'm building now
 
-<webui-youtube video="Gn99fCoEPdM" label="Fabric Engine introduction video" class="my-2"></webui-youtube>
+<webui-youtube video="NhVo5bzAjYU" label="Faryn early gameplay demo video" class="my-2"></webui-youtube>
 
-**Fabric Engine** is a 3D engine and world-building suite in Rust. Its models are trees of mathematical shapes drawn exactly on the GPU, then snapped to a voxel grid for a stylized 3D pixel-art look. It powers **Faryn**, the first game from [Wyrdloom Studios](https://www.wyrdloom.com).
+**Faryn** is an action-adventure inspired by the 8-bit and 16-bit classics, and the first game from [Wyrdloom Studios](https://www.wyrdloom.com). I'm building it in Rust, on my own engine.
 
-<webui-link href="/fabric-engine" start-icon="cube">How Fabric Engine works</webui-link>
+It's very early. I'm still testing ideas for how it looks and plays, and there's a free demo on Steam if you want to try it.
+
+<webui-flex gap="2" wrap>
+    <webui-link href="https://store.steampowered.com/app/4514940/Faryn/" target="_blank" start-icon="steam">Play the demo</webui-link>
+    <webui-link href="/blogs/faryn-demo-on-steam" start-icon="gamepad">About the demo</webui-link>
+</webui-flex>
 
 </webui-page-segment>
 
+## Try something
 
-## Results I've delivered
-
-<webui-flex wrap gap="16">
-    <webui-stat width="300" value="Minutes → ms" label="Microsoft" theme="primary">
-        Prototyped and partly built a re-architecture of a customer-facing reporting service, bringing queries of tens of seconds to hundreds of minutes down to milliseconds to a few seconds.
-    </webui-stat>
-    <webui-stat width="300" value="< 100 ms" label="General Services Corp" theme="primary">
-        Built a reporting portal that launched in its first week and grew to hundreds of reports, with every request held under 100 ms.
-    </webui-stat>
-    <webui-stat width="300" value="2 calls" label="SoftRock" theme="primary">
-        Architected a call-scripting platform that let each agent handle two calls at once while outperforming top agents.
-    </webui-stat>
-    <webui-stat width="300" value="2 dozen" label="Stoic Dreams" theme="primary">
-        Created Web UI, the framework that runs about two dozen websites, including this one, with tests that gate every deploy.
-    </webui-stat>
-</webui-flex>
+<webui-cards card-width="320">
+    <webui-card name="Vocal Bin" avatar="microphone" theme="primary" link="https://www.vocalbin.com">
+        Type a sentence and hear it spoken by a voice built entirely from code. Then bend the voice with the sliders.
+    </webui-card>
+    <webui-card name="Blue Cherub" avatar="paintbrush" theme="primary" link="https://www.bluecherub.com">
+        Bring an SVG drawing, rig it, and animate it on a timeline. It's free, and it exports video.
+    </webui-card>
+    <webui-card name="Task Proxy" avatar="list-check" theme="primary" link="https://www.taskproxy.com">
+        A desktop app that keeps your project's docs, scripts, and git together, on Windows, Mac, and Linux.
+    </webui-card>
+    <webui-card name="Ap Tul" avatar="toolbox" theme="primary" link="https://www.aptul.com">
+        Over 30 browser tools for images, PDFs, and code. Your files stay on your device.
+    </webui-card>
+</webui-cards>
 
 <webui-flex justify="center" class="my-3">
-    <webui-link href="/experience" start-icon="briefcase">See my full experience</webui-link>
+    <webui-link href="/projects" start-icon="toolbox">See all my projects</webui-link>
 </webui-flex>
 
-## How I work
+## Notes on how it's made
 
 <webui-page-segment elevation="10">
 
-I ship in small, tested steps, straight to production, often several times a day. Every change is covered by automated tests, every deploy is automated, and problems are measured and fixed rather than debated. I wrote these practices up in my book, [CASE: Continuous Agile Software Engineering](/blogs/book_published_for_case_continuous_agile_software_engineering).
-
-**Skills:** Rust, wgpu, WebAssembly, C# Blazor, JavaScript, TypeScript, React, Azure, AWS, CI/CD, Playwright, SQL Server, PostgreSQL
+- **[The Faryn Demo Is on Steam](/blogs/faryn-demo-on-steam):** what's in it, and how it plays.
+- **[Drawing Shapes Without Meshes](/blogs/fabric-engine-shapes-without-meshes):** how Faryn's world is drawn from exact shapes on the GPU.
+- **[Rebuilding Web UI](/case-studies/web-ui):** why I moved my web framework from Rust to plain JavaScript, and what it took.
+- **[How I Work](/how-i-work):** small changes, tested and shipped the same day.
 
 </webui-page-segment>
 
-<webui-quote theme="tertiary" cite="Joel Ferreira, LinkedIn recommendation" class="my-5">
-    Erik is an out of the box thinker and a great collaborator.
-</webui-quote>
-
-## Let's work together
+## How I got here
 
 <webui-page-segment elevation="10">
 
-If you're hiring for a Principal or Staff engineer, or need help with Rust, engine or tooling work, performance problems, or getting a team shipping continuously, I'd like to hear from you.
+In 2007 I bought a book on building websites, quit my day job, and worked nights as a club DJ while I taught myself to program. By the end of the next year I had a game out on Xbox 360. I've been making things ever since.
 
-<webui-flex gap="2" class="mt-3" wrap>
-    <webui-link href="https://www.linkedin.com/in/erikgassler" target="_blank" start-icon="linkedin">Message me on LinkedIn</webui-link>
-    <webui-link href="/services" start-icon="handshake">Contract services</webui-link>
-    <webui-link href="/projects" start-icon="toolbox">See my projects</webui-link>
-</webui-flex>
+<webui-link href="/about" start-icon="user">Read the whole story</webui-link>
 
 </webui-page-segment>
 
