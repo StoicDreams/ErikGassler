@@ -132,6 +132,8 @@ Type English and hear it read aloud, shape the voice with sliders, and save WAV 
 
 Project management for software teams that ship in short, continuous iterations. Teams define the problem first, try more than one solution, and track the tasks behind each one, the workflow from my book, [CASE](/blogs/book_published_for_case_continuous_agile_software_engineering).
 
+Its guides are useful with any tracker, such as [how to record the solutions you rejected](https://www.taskstory.com/guides/record-rejected-solutions).
+
 **JavaScript, Web UI**
 
 <webui-link href="https://www.taskstory.com" target="_blank" icon="globe">taskstory.com</webui-link>
