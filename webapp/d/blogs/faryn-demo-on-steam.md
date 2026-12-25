@@ -1,5 +1,5 @@
 <webui-data data-page-title="The Faryn Demo Is on Steam" data-page-subtitle="A very early look, free to play"></webui-data>
-<webui-data data-page-description="A free, very early demo of Faryn, my voxel action-adventure built on my own Rust engine, is on Steam for Windows, macOS, and Linux."></webui-data>
+<webui-data data-page-description="A free, very early demo of Faryn, my action-adventure built on my own Rust engine, is on Steam for Windows, macOS, and Linux."></webui-data>
 <webui-data data-page-next-page='{"name":"Projects","href":"/projects"}'></webui-data>
 
 <webui-pinned-side>
@@ -60,7 +60,7 @@ There's no health bar either. One clean hit ends a fight, for your enemy or for 
 
 <webui-page-segment elevation="10">
 
-I started the engine in February 2026, and I'm working out how it should work as I build the game on top of it. Right now, everything in Faryn's world is made of mathematical shapes rather than meshes, drawn as tiny cubes and lit with ray tracing. If you want to know how that works, read [Drawing Shapes Without Meshes](/blogs/fabric-engine-shapes-without-meshes).
+I started the engine in February 2026, and I'm working out how it should work as I build the game on top of it. In the demo, everything in Faryn's world is made of mathematical shapes rather than meshes, drawn as tiny cubes and lit with ray tracing. I'm now giving the engine a major overhaul toward more realistic visuals and animations, so expect the game to look different. If you want to know how the demo's version works, read [Drawing Shapes Without Meshes](/blogs/fabric-engine-shapes-without-meshes).
 
 Ray tracing every frame means the graphics card matters most. The full game's Steam page lists a GTX 1660 or RX 5500 XT as the minimum, and an RTX 3060 Ti or RX 6700 XT as recommended.
 

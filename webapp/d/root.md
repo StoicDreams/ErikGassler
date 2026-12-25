@@ -1,5 +1,5 @@
 <webui-data data-page-title="Erik Gassler" data-page-subtitle="Software, built from scratch"></webui-data>
-<webui-data data-page-description="Erik Gassler builds software from scratch: a voxel adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework."></webui-data>
+<webui-data data-page-description="Erik Gassler builds software from scratch: an adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework."></webui-data>
 <webui-data data-page-next-page='{"name":"Projects","href":"/projects"}'></webui-data>
 
 <webui-pinned-side>
@@ -8,7 +8,7 @@
 
 ## I build software from scratch
 
-A voxel adventure game. A speech synthesizer with no recordings and no AI. An animation studio that runs in your browser. A desktop app for scripts and git. And the web framework this site runs on.
+An action-adventure game. A speech synthesizer with no recordings and no AI. An animation studio that runs in your browser. A desktop app for scripts and git. And the web framework this site runs on.
 
 I make developer tools and websites at **Stoic Dreams**, and games at **Wyrdloom Studios**. This is where I show what I'm making and how it works.
 
@@ -58,7 +58,7 @@ It's very early. I'm still testing ideas for how it looks and plays, and there's
 <webui-page-segment elevation="10">
 
 - **[The Faryn Demo Is on Steam](/blogs/faryn-demo-on-steam):** what's in it, and how it plays.
-- **[Drawing Shapes Without Meshes](/blogs/fabric-engine-shapes-without-meshes):** how Faryn's world is drawn from exact shapes on the GPU.
+- **[Drawing Shapes Without Meshes](/blogs/fabric-engine-shapes-without-meshes):** how my engine drew Faryn's voxel world from exact shapes on the GPU.
 - **[Rebuilding Web UI](/case-studies/web-ui):** why I moved my web framework from Rust to plain JavaScript, and what it took.
 - **[How I Work](/how-i-work):** small changes, tested and shipped the same day.
 

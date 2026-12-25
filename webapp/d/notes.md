@@ -31,7 +31,7 @@ I write about the parts of my projects that were hard to work out, and about how
 
 <webui-cards card-width="320">
     <webui-card name="Drawing Shapes Without Meshes" avatar="stacked-squares" theme="primary" link="/blogs/fabric-engine-shapes-without-meshes">
-        How Faryn's world is drawn from exact shapes on the GPU, with no polygons, and turned into voxels.
+        How my engine drew Faryn's world from exact shapes on the GPU, with no polygons, and turned it into voxels.
     </webui-card>
     <webui-card name="Rebuilding Web UI" avatar="newspaper" theme="primary" link="/case-studies/web-ui">
         Why I rebuilt my web framework from Rust to plain JavaScript, and how about two dozen sites share it safely.

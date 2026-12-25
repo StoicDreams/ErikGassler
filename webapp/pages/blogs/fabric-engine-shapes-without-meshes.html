@@ -17,7 +17,7 @@
 			gtag('config', 'G-LQEBP3P6LD');
 		}
 	</script>
-	<title>Drawing Shapes Without Meshes: How Fabric Engine renders exact shapes on the GPU</title>
+	<title>Drawing Shapes Without Meshes: How Fabric Engine's voxel version rendered exact shapes on the GPU</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
@@ -59,17 +59,17 @@
 	<meta name="theme-color" content="#14111c" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="How Fabric Engine draws shapes without meshes: exact ray solves for the camera, then every visible voxel drawn and lit from the world, for pixel art.">
+	<meta name="description" content="How Fabric Engine drew shapes without meshes before its overhaul: exact ray solves for the camera, then every visible voxel drawn and lit, for pixel art.">
 
 	<meta property="og:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
-	<meta property="og:title" content="Drawing Shapes Without Meshes: How Fabric Engine renders exact shapes on the GPU">
+	<meta property="og:title" content="Drawing Shapes Without Meshes: How Fabric Engine's voxel version rendered exact shapes on the GPU">
 	<meta property="og:url" content="https://www.erikgassler.com/blogs/fabric-engine-shapes-without-meshes">
-	<meta property="og:description" content="How Fabric Engine draws shapes without meshes: exact ray solves for the camera, then every visible voxel drawn and lit from the world, for pixel art.">
+	<meta property="og:description" content="How Fabric Engine drew shapes without meshes before its overhaul: exact ray solves for the camera, then every visible voxel drawn and lit, for pixel art.">
 
-	<meta name="twitter:title" content="Drawing Shapes Without Meshes: How Fabric Engine renders exact shapes on the GPU">
+	<meta name="twitter:title" content="Drawing Shapes Without Meshes: How Fabric Engine's voxel version rendered exact shapes on the GPU">
 	<meta name="twitter:url" content="https://www.erikgassler.com/blogs/fabric-engine-shapes-without-meshes">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="How Fabric Engine draws shapes without meshes: exact ray solves for the camera, then every visible voxel drawn and lit from the world, for pixel art.">
+	<meta name="twitter:description" content="How Fabric Engine drew shapes without meshes before its overhaul: exact ray solves for the camera, then every visible voxel drawn and lit, for pixel art.">
 	<meta name="twitter:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
 
 	<script type="application/ld+json">
@@ -80,7 +80,7 @@
 		"url": "https://www.erikgassler.com/",
 		"image": "https://cdn.myfi.ws/img/eg/me_512.png",
 		"jobTitle": "Principal Software Engineer",
-		"description": "Erik Gassler builds software from scratch: a voxel adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework.",
+		"description": "Erik Gassler builds software from scratch: an adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework.",
 		"knowsAbout": ["Rust", "WebGPU", "wgpu", "WebAssembly", "Game engine development", "C#", "Blazor", "JavaScript", "TypeScript", "Azure", "Continuous delivery", "Performance optimization"],
 		"sameAs": [
 			"https://www.linkedin.com/in/erikgassler",
@@ -111,15 +111,16 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/theme-selector.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/youtube.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="9a4c9688fd">
+	<meta name="webui-prerender" content="d8a7a30da0">
 </head>
 
 <body>
 	<webui-app-config src="appConfig.json"></webui-app-config>
 	<webui-app data-removeclass=".nav|open;.shared|open">
 		<div data-prerendered>
-<p>Most 3D engines draw triangles. A model is a mesh of thousands of them, built in a modeling tool, and the GPU fills in each one. <a href="/fabric-engine">Fabric Engine</a>, the Rust engine I'm building for <a href="https://www.wyrdloom.com">Wyrdloom Studios</a>, draws no triangle meshes for its models. Every model is a small tree of mathematical shapes, and the GPU solves each shape's exact surface for every ray the camera casts. The game's picture is then drawn as small voxel cubes.</p>
-<p>This article explains how that works, and why it suits the stylized 3D pixel-art look of Wyrdloom's first game, Faryn. The engine's code is private, so this is a walk through the ideas rather than the source.</p>
+<p><em>This describes the engine as it was in December 2026. I have since started a major overhaul toward more realistic visuals and animations, and Faryn is moving away from the voxel look covered here.</em></p>
+<p>Most 3D engines draw triangles. A model is a mesh of thousands of them, built in a modeling tool, and the GPU fills in each one. <a href="/fabric-engine">Fabric Engine</a>, the Rust engine I'm building for <a href="https://www.wyrdloom.com">Wyrdloom Studios</a>, drew no triangle meshes for its models. Every model is a small tree of mathematical shapes, and the GPU solves each shape's exact surface for every ray the camera casts. The game's picture was then drawn as small voxel cubes.</p>
+<p>This article explains how that worked, and why it suited the stylized 3D pixel-art look that Wyrdloom's first game, Faryn, had at the time. The engine's code is private, so this is a walk through the ideas rather than the source.</p>
 
 
 <h3>See it in action</h3>
@@ -151,7 +152,7 @@
 
 <h2>Step 3: a voxel look made from the shapes</h2>
 
-<p>Faryn's look is 3D pixel art, with the scene appearing to be built from small cubes. The earlier version took those cubes from the camera's rays: each ray that hit a voxel recorded it, and the cubes drawn were only the voxels some ray had found. That left holes in distant ground, where the rays were sparse. The current version takes the cubes from the shapes themselves.</p>
+<p>The look this version was built for is 3D pixel art, with the scene appearing to be built from small cubes. The earlier version took those cubes from the camera's rays: each ray that hit a voxel recorded it, and the cubes drawn were only the voxels some ray had found. That left holes in distant ground, where the rays were sparse. The current version takes the cubes from the shapes themselves.</p>
 <ol>
 <li><strong>Each shape is listed once.</strong> When a scene is packed, each shape's surface voxels are listed as templates, at seven voxel sizes. Each size is twice the last, and no voxel is wider than a tile.</li>
 <li><strong>The list follows the camera.</strong> Each frame, the tiles in a square that reaches 96 tiles out from the camera in each direction place their templates where they are now. A voxel is left out when it is hidden by full tiles beside it, or when all of its open faces turn away from the camera. Animated shapes move their voxels with them, so a turning part carries its voxels rather than shimmering.</li>
@@ -209,7 +210,7 @@
 				<webui-icon icon="hamburger"></webui-icon>
 			</button>
 			<h1 data-subscribe="page-title:innerHTML">Drawing Shapes Without Meshes</h1>
-			<h2 data-subscribe="page-subtitle:innerHTML">How Fabric Engine renders exact shapes on the GPU</h2>
+			<h2 data-subscribe="page-subtitle:innerHTML">How Fabric Engine's voxel version rendered exact shapes on the GPU</h2>
 			<webui-flex grow></webui-flex>
 			<webui-theme-selector title="Choose a theme" data-title="Theme" data-toggleclass=".shared|open">
 				<option value="" data-colors="#14111c #ff5c8a #ff8a3d">Voxel Dusk</option>

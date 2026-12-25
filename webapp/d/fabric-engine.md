@@ -1,5 +1,5 @@
 <webui-data data-page-title="Fabric Engine" data-page-subtitle="The Rust engine behind Faryn"></webui-data>
-<webui-data data-page-description="Fabric Engine is the engine behind Faryn, in Rust and WGSL, drawing models as exact mathematical shapes on the GPU for a stylized 3D pixel-art look."></webui-data>
+<webui-data data-page-description="Fabric Engine is the engine behind Faryn, in Rust and WGSL, now being overhauled toward more realistic visuals and animations."></webui-data>
 <webui-data data-page-next-page='{"name":"Projects","href":"/projects"}'></webui-data>
 
 <webui-pinned-side>
@@ -17,27 +17,27 @@ It powers **Faryn**, the studio's first game: an action-adventure inspired by th
     <webui-card name="Models built from math, not meshes" avatar="function" theme="primary">
         Each model is a tree of nodes, and each node is a shape: a box, ellipsoid, cylinder, cone, pyramid, bowl, pipe, or hollow box. The GPU draws every node by solving the exact ray intersection with its shape for each ray the camera casts. There are no polygon meshes, and most surfaces are solved exactly rather than marched.
     </webui-card>
-    <webui-card name="A stylized 3D pixel-art look" avatar="cube" theme="primary">
-        Every visible voxel of a model's surface is listed from its shape, moves and turns with the shape, and is drawn as a cube, lit from the world around it. The result is a tilt-shift, 3D pixel-art style built for Faryn, rather than a general-purpose look.
+    <webui-card name="Headed toward realism" avatar="cube" theme="primary">
+        The engine is in the middle of a major overhaul toward more realistic visuals and animations. There is a lot of exploring and experimenting left to do before Faryn's art style is settled.
     </webui-card>
 </webui-cards>
 
-## How a frame is rendered
+## How the voxel version rendered a frame
 
 <webui-page-segment elevation="10">
 
-Fabric uses deferred rendering, as a chain of GPU passes:
+Before the overhaul, Fabric drew a voxel look with deferred rendering, as a chain of GPU passes:
 
-1. **Primary visibility:** a compute pass casts one exact ray per traced pixel against each node's real shape, recording the hit's position, normal, material, and node. The trace resolution is a pixel budget, so a game can choose a coarse one for its look (Faryn traces at 240 rows).
-2. **Global illumination:** two cascades of irradiance probes around the camera, traced in fixed directions and updated over several frames, so indirect light settles without noise.
-3. **Voxel light:** each listed voxel's light is worked out from rays cast from the voxel itself, kept per voxel in a light store, and eased in over a fraction of a second, so it is the same from every view.
-4. **Shadows and reflections:** ray-traced sun shadows with soft edges, and mirror-like reflections on smooth surfaces. A reflection that hits a voxel already in the light store takes its stored light, with no shadow rays of its own.
-5. **Voxel look:** every visible voxel of the shapes around the camera is drawn as a cube at the window's resolution, with depth testing. The voxel cache draws the rest, such as water, glass, and actors. Supersampling, from 1 to 2, can draw the finished picture larger first to smooth the cube edges.
-6. **Resolve and post-processing:** applies temporal anti-aliasing, bloom, tilt-shift, exposure, and tonemapping, and composites the final frame with the editor's overlays.
+1. **Primary visibility:** a compute pass cast one exact ray per traced pixel against each node's real shape, recording the hit's position, normal, material, and node. The trace resolution was a pixel budget, so a game could choose a coarse one for its look (Faryn traced at 240 rows).
+2. **Global illumination:** two cascades of irradiance probes around the camera, traced in fixed directions and updated over several frames, so indirect light settled without noise.
+3. **Voxel light:** each listed voxel's light was worked out from rays cast from the voxel itself, kept per voxel in a light store, and eased in over a fraction of a second, so it was the same from every view.
+4. **Shadows and reflections:** ray-traced sun shadows with soft edges, and mirror-like reflections on smooth surfaces. A reflection that hit a voxel already in the light store took its stored light, with no shadow rays of its own.
+5. **Voxel look:** every visible voxel of the shapes around the camera was drawn as a cube at the window's resolution, with depth testing. The voxel cache drew the rest, such as water, glass, and actors. Supersampling, from 1 to 2, could draw the finished picture larger first to smooth the cube edges.
+6. **Resolve and post-processing:** applied temporal anti-aliasing, bloom, tilt-shift, exposure, and tonemapping, and composited the final frame with the editor's overlays.
 
-For a deeper walk through the shape and voxel passes, read [Drawing Shapes Without Meshes](/blogs/fabric-engine-shapes-without-meshes).
+For a deeper walk through that version's shape and voxel passes, read [Drawing Shapes Without Meshes](/blogs/fabric-engine-shapes-without-meshes).
 
-Large tile-map worlds are stored as a grid of cells, grouped into bricks, so a frame only tests the cells near the camera.
+Large tile-map worlds were stored as a grid of cells, grouped into bricks, so a frame only tested the cells near the camera.
 
 </webui-page-segment>
 

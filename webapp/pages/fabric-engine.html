@@ -59,17 +59,17 @@
 	<meta name="theme-color" content="#14111c" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="Fabric Engine is the engine behind Faryn, in Rust and WGSL, drawing models as exact mathematical shapes on the GPU for a stylized 3D pixel-art look.">
+	<meta name="description" content="Fabric Engine is the engine behind Faryn, in Rust and WGSL, now being overhauled toward more realistic visuals and animations.">
 
 	<meta property="og:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
 	<meta property="og:title" content="Fabric Engine: The Rust engine behind Faryn">
 	<meta property="og:url" content="https://www.erikgassler.com/fabric-engine">
-	<meta property="og:description" content="Fabric Engine is the engine behind Faryn, in Rust and WGSL, drawing models as exact mathematical shapes on the GPU for a stylized 3D pixel-art look.">
+	<meta property="og:description" content="Fabric Engine is the engine behind Faryn, in Rust and WGSL, now being overhauled toward more realistic visuals and animations.">
 
 	<meta name="twitter:title" content="Fabric Engine: The Rust engine behind Faryn">
 	<meta name="twitter:url" content="https://www.erikgassler.com/fabric-engine">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="Fabric Engine is the engine behind Faryn, in Rust and WGSL, drawing models as exact mathematical shapes on the GPU for a stylized 3D pixel-art look.">
+	<meta name="twitter:description" content="Fabric Engine is the engine behind Faryn, in Rust and WGSL, now being overhauled toward more realistic visuals and animations.">
 	<meta name="twitter:image" content="https://cdn.myfi.ws/img/eg/me_512.png">
 
 	<script type="application/ld+json">
@@ -80,7 +80,7 @@
 		"url": "https://www.erikgassler.com/",
 		"image": "https://cdn.myfi.ws/img/eg/me_512.png",
 		"jobTitle": "Principal Software Engineer",
-		"description": "Erik Gassler builds software from scratch: a voxel adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework.",
+		"description": "Erik Gassler builds software from scratch: an adventure game, a speech synthesizer, an animation studio, developer tools, and a web framework.",
 		"knowsAbout": ["Rust", "WebGPU", "wgpu", "WebAssembly", "Game engine development", "C#", "Blazor", "JavaScript", "TypeScript", "Azure", "Continuous delivery", "Performance optimization"],
 		"sameAs": [
 			"https://www.linkedin.com/in/erikgassler",
@@ -113,7 +113,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/theme-selector.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/youtube.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="c6190562bd">
+	<meta name="webui-prerender" content="780ff66129">
 </head>
 
 <body>
@@ -129,22 +129,22 @@
 <p>Each model is a tree of nodes, and each node is a shape: a box, ellipsoid, cylinder, cone, pyramid, bowl, pipe, or hollow box. The GPU draws every node by solving the exact ray intersection with its shape for each ray the camera casts. There are no polygon meshes, and most surfaces are solved exactly rather than marched.</p>
 
 
-<p>Every visible voxel of a model's surface is listed from its shape, moves and turns with the shape, and is drawn as a cube, lit from the world around it. The result is a tilt-shift, 3D pixel-art style built for Faryn, rather than a general-purpose look.</p>
+<p>The engine is in the middle of a major overhaul toward more realistic visuals and animations. There is a lot of exploring and experimenting left to do before Faryn's art style is settled.</p>
 
 
-<h2>How a frame is rendered</h2>
+<h2>How the voxel version rendered a frame</h2>
 
-<p>Fabric uses deferred rendering, as a chain of GPU passes:</p>
+<p>Before the overhaul, Fabric drew a voxel look with deferred rendering, as a chain of GPU passes:</p>
 <ol>
-<li><strong>Primary visibility:</strong> a compute pass casts one exact ray per traced pixel against each node's real shape, recording the hit's position, normal, material, and node. The trace resolution is a pixel budget, so a game can choose a coarse one for its look (Faryn traces at 240 rows).</li>
-<li><strong>Global illumination:</strong> two cascades of irradiance probes around the camera, traced in fixed directions and updated over several frames, so indirect light settles without noise.</li>
-<li><strong>Voxel light:</strong> each listed voxel's light is worked out from rays cast from the voxel itself, kept per voxel in a light store, and eased in over a fraction of a second, so it is the same from every view.</li>
-<li><strong>Shadows and reflections:</strong> ray-traced sun shadows with soft edges, and mirror-like reflections on smooth surfaces. A reflection that hits a voxel already in the light store takes its stored light, with no shadow rays of its own.</li>
-<li><strong>Voxel look:</strong> every visible voxel of the shapes around the camera is drawn as a cube at the window's resolution, with depth testing. The voxel cache draws the rest, such as water, glass, and actors. Supersampling, from 1 to 2, can draw the finished picture larger first to smooth the cube edges.</li>
-<li><strong>Resolve and post-processing:</strong> applies temporal anti-aliasing, bloom, tilt-shift, exposure, and tonemapping, and composites the final frame with the editor's overlays.</li>
+<li><strong>Primary visibility:</strong> a compute pass cast one exact ray per traced pixel against each node's real shape, recording the hit's position, normal, material, and node. The trace resolution was a pixel budget, so a game could choose a coarse one for its look (Faryn traced at 240 rows).</li>
+<li><strong>Global illumination:</strong> two cascades of irradiance probes around the camera, traced in fixed directions and updated over several frames, so indirect light settled without noise.</li>
+<li><strong>Voxel light:</strong> each listed voxel's light was worked out from rays cast from the voxel itself, kept per voxel in a light store, and eased in over a fraction of a second, so it was the same from every view.</li>
+<li><strong>Shadows and reflections:</strong> ray-traced sun shadows with soft edges, and mirror-like reflections on smooth surfaces. A reflection that hit a voxel already in the light store took its stored light, with no shadow rays of its own.</li>
+<li><strong>Voxel look:</strong> every visible voxel of the shapes around the camera was drawn as a cube at the window's resolution, with depth testing. The voxel cache drew the rest, such as water, glass, and actors. Supersampling, from 1 to 2, could draw the finished picture larger first to smooth the cube edges.</li>
+<li><strong>Resolve and post-processing:</strong> applied temporal anti-aliasing, bloom, tilt-shift, exposure, and tonemapping, and composited the final frame with the editor's overlays.</li>
 </ol>
-<p>For a deeper walk through the shape and voxel passes, read <a href="/blogs/fabric-engine-shapes-without-meshes">Drawing Shapes Without Meshes</a>.</p>
-<p>Large tile-map worlds are stored as a grid of cells, grouped into bricks, so a frame only tests the cells near the camera.</p>
+<p>For a deeper walk through that version's shape and voxel passes, read <a href="/blogs/fabric-engine-shapes-without-meshes">Drawing Shapes Without Meshes</a>.</p>
+<p>Large tile-map worlds were stored as a grid of cells, grouped into bricks, so a frame only tested the cells near the camera.</p>
 
 <h2>Engineering highlights</h2>
 

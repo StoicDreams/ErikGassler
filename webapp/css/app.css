@@ -1,6 +1,6 @@
 /*
  * Voxel Dusk theme (chosen 2026-11-15), the default: dark violet, a pink-to-orange accent, Sora headings and Inter text,
- * and a faint isometric cube pattern that nods to Fabric Engine's voxel look. Theme only: build layouts as
+ * and a faint isometric cube pattern that nods to the voxel look Fabric Engine had when the theme was chosen. Theme only: build layouts as
  * components, not CSS here.
  *
  * Visitors can pick another theme with webui-theme-selector in index.html, which sets data-theme on <html>. Each

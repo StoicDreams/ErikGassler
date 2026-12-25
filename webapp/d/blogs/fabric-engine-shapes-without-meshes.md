@@ -1,13 +1,15 @@
-<webui-data data-page-title="Drawing Shapes Without Meshes" data-page-subtitle="How Fabric Engine renders exact shapes on the GPU"></webui-data>
-<webui-data data-page-description="How Fabric Engine draws shapes without meshes: exact ray solves for the camera, then every visible voxel drawn and lit from the world, for pixel art."></webui-data>
+<webui-data data-page-title="Drawing Shapes Without Meshes" data-page-subtitle="How Fabric Engine's voxel version rendered exact shapes on the GPU"></webui-data>
+<webui-data data-page-description="How Fabric Engine drew shapes without meshes before its overhaul: exact ray solves for the camera, then every visible voxel drawn and lit, for pixel art."></webui-data>
 <webui-data data-page-next-page='{"name":"Faryn Demo","href":"/blogs/faryn-demo-on-steam"}'></webui-data>
 
 <webui-pinned-side>
 <webui-page-segment elevation="10">
 
-Most 3D engines draw triangles. A model is a mesh of thousands of them, built in a modeling tool, and the GPU fills in each one. [Fabric Engine](/fabric-engine), the Rust engine I'm building for [Wyrdloom Studios](https://www.wyrdloom.com), draws no triangle meshes for its models. Every model is a small tree of mathematical shapes, and the GPU solves each shape's exact surface for every ray the camera casts. The game's picture is then drawn as small voxel cubes.
+*This describes the engine as it was in December 2026. I have since started a major overhaul toward more realistic visuals and animations, and Faryn is moving away from the voxel look covered here.*
 
-This article explains how that works, and why it suits the stylized 3D pixel-art look of Wyrdloom's first game, Faryn. The engine's code is private, so this is a walk through the ideas rather than the source.
+Most 3D engines draw triangles. A model is a mesh of thousands of them, built in a modeling tool, and the GPU fills in each one. [Fabric Engine](/fabric-engine), the Rust engine I'm building for [Wyrdloom Studios](https://www.wyrdloom.com), drew no triangle meshes for its models. Every model is a small tree of mathematical shapes, and the GPU solves each shape's exact surface for every ray the camera casts. The game's picture was then drawn as small voxel cubes.
+
+This article explains how that worked, and why it suited the stylized 3D pixel-art look that Wyrdloom's first game, Faryn, had at the time. The engine's code is private, so this is a walk through the ideas rather than the source.
 
 </webui-page-segment>
 
@@ -65,7 +67,7 @@ The rays are not cast at the window's size. The trace resolution is a pixel budg
 
 <webui-page-segment elevation="10">
 
-Faryn's look is 3D pixel art, with the scene appearing to be built from small cubes. The earlier version took those cubes from the camera's rays: each ray that hit a voxel recorded it, and the cubes drawn were only the voxels some ray had found. That left holes in distant ground, where the rays were sparse. The current version takes the cubes from the shapes themselves.
+The look this version was built for is 3D pixel art, with the scene appearing to be built from small cubes. The earlier version took those cubes from the camera's rays: each ray that hit a voxel recorded it, and the cubes drawn were only the voxels some ray had found. That left holes in distant ground, where the rays were sparse. The current version takes the cubes from the shapes themselves.
 
 1. **Each shape is listed once.** When a scene is packed, each shape's surface voxels are listed as templates, at seven voxel sizes. Each size is twice the last, and no voxel is wider than a tile.
 2. **The list follows the camera.** Each frame, the tiles in a square that reaches 96 tiles out from the camera in each direction place their templates where they are now. A voxel is left out when it is hidden by full tiles beside it, or when all of its open faces turn away from the camera. Animated shapes move their voxels with them, so a turning part carries its voxels rather than shimmering.

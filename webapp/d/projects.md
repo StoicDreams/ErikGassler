@@ -15,7 +15,7 @@ The website and app screenshots and clips below load straight from each project'
 <webui-feature>
 <webui-youtube slot="media" video="NhVo5bzAjYU" label="Faryn early gameplay demo video"></webui-youtube>
 
-An action-adventure inspired by the 8-bit and 16-bit classics, in a world built from tiny cubes. It's the first game from my studio, Wyrdloom Studios. It's very early in development, and I'm still testing ideas for how it looks and plays, but you can try the free demo on Steam.
+An action-adventure inspired by the 8-bit and 16-bit classics. It's the first game from my studio, Wyrdloom Studios. It's very early in development, and I'm still testing ideas for how it looks and plays, and overhauling its engine toward more realistic visuals and animations, but you can try the free demo on Steam.
 
 **Rust, on my own engine**
 
@@ -48,7 +48,7 @@ An action-adventure inspired by the 8-bit and 16-bit classics, in a world built 
 
 <webui-page-segment elevation="10">
 
-I make Faryn with two tools I'm building alongside the game. **Fabric Engine** draws the world, working out every shape and its light with math instead of 3D meshes. **Fabric Creator** is the editor where I paint the maps and build the models. Both tools are for my own use, and both change as the game does. If you're curious, read [how the engine draws Faryn's world](/blogs/fabric-engine-shapes-without-meshes).
+I make Faryn with two tools I'm building alongside the game. **Fabric Engine** draws the world, working out every shape and its light with math instead of 3D meshes. **Fabric Creator** is the editor where I paint the maps and build the models. Both tools are for my own use, and both change as the game does. If you're curious, read [how the engine drew Faryn's world before its current overhaul](/blogs/fabric-engine-shapes-without-meshes).
 
 </webui-page-segment>
 

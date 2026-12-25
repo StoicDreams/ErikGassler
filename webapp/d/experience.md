@@ -58,7 +58,7 @@ I lead the UI work on several of Opyn Health's healthcare web applications, work
 My own game studio, where I make games in Rust.
 
 - Building **Faryn**, the studio's first game, with a [free early demo](/blogs/faryn-demo-on-steam) on Steam since December 2026.
-- Building the custom 3D engine it runs on, written entirely in Rust on wgpu and winit. Its models are trees of mathematical shapes drawn exactly on the GPU instead of polygon meshes, with ray-traced light and a voxel look. Read [how it draws them](/blogs/fabric-engine-shapes-without-meshes).
+- Building the custom 3D engine it runs on, written entirely in Rust on wgpu and winit. Its models are trees of mathematical shapes drawn exactly on the GPU instead of polygon meshes, with ray-traced light. I am overhauling it toward more realistic visuals and animations. Read [how its earlier voxel version drew them](/blogs/fabric-engine-shapes-without-meshes).
 - Ship engine features and optimizations in small steps, with production updates daily.
 
 **Technologies:** Rust, WGSL, wgpu, winit
